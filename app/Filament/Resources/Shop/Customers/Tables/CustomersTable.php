@@ -17,6 +17,7 @@ class CustomersTable
         return $table
             ->columns([
                 TextColumn::make('name')
+                    ->color('gray')
                     ->searchable(isIndividual: true)
                     ->sortable(),
                 TextColumn::make('email')
