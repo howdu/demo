@@ -12,6 +12,7 @@ use Filament\Notifications\Notification;
 use Filament\Tables\Columns\SpatieMediaLibraryImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\Filter;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
@@ -57,6 +58,10 @@ class PostsTable
                     ->date(),
             ])
             ->filters([
+                SelectFilter::make('tags')
+                    ->multiple()
+                    ->label('Tags')
+                    ->relationship('tags', 'name'),
                 Filter::make('published_at')
                     ->schema([
                         DatePicker::make('published_from')
